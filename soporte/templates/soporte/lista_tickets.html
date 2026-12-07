@@ -1,0 +1,49 @@
+{% extends "soporte/base.html" %}
+
+{% block title %}Listado de Tickets{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Tickets de Soporte</h1>
+    <a href="{% url 'soporte:crear_ticket' %}" class="btn btn-primary">+ Nuevo ticket</a>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h6 text-muted mb-3">Filtrar tickets</h2>
+      <!--
+        TODO: Agrega aquí el formulario de búsqueda.
+        - Piensa qué método HTTP corresponde para filtrar/buscar.
+        - ¿Lleva {% csrf_token %} o no?
+        - Renderiza {{ form_filtro.as_p }} (o campo por campo), botón Filtrar
+          y un enlace "Limpiar" hacia {% url 'soporte:lista_tickets' %}.
+      -->
+      <p class="text-muted mb-0"><em>Pendiente: formulario de filtro</em></p>
+    </div>
+  </div>
+
+  {% if tickets %}
+    <div class="list-group">
+      {% for ticket in tickets %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="mb-1">
+              {{ ticket.titulo }}
+              <span class="badge bg-secondary">{{ ticket.get_prioridad_display }}</span>
+            </h5>
+            <p class="mb-1">{{ ticket.descripcion }}</p>
+            <small class="text-muted">
+              {{ ticket.correo_solicitante }} · {{ ticket.creado_en|date:"d/m/Y H:i" }}
+            </small>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="{% url 'soporte:editar_ticket' ticket.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+            <a href="{% url 'soporte:eliminar_ticket' ticket.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">No hay tickets registrados.</div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "soporte/base.html" %}
+
+{% block title %}{{ accion }} Ticket{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h4 mb-3">{{ accion }} Ticket</h1>
+
+      <!--
+        TODO: Agrega aquí el formulario para crear/editar.
+        - Define el método HTTP correcto.
+        - Incluye la protección CSRF correspondiente.
+        - Renderiza {{ form.as_p }} (o campo por campo).
+        - Botón submit "Guardar" y enlace "Cancelar" hacia {% url 'soporte:lista_tickets' %}.
+      -->
+      <p class="text-muted mb-0"><em>Pendiente: formulario de ticket</em></p>
+    </div>
+  </div>
+{% endblock %}

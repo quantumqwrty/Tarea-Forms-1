@@ -1,0 +1,18 @@
+{% extends "soporte/base.html" %}
+
+{% block title %}Eliminar Ticket{% endblock %}
+
+{% block content %}
+  <div class="card border-danger">
+    <div class="card-body">
+      <!--
+        TODO:
+        1. Muestra una pregunta de confirmación nombrando explícitamente el título del ticket.
+        2. Agrega el <form> con el método HTTP correcto + protección CSRF
+           para ejecutar el borrado solo al confirmar.
+        3. Incluye botón "Sí, eliminar" y enlace "Cancelar" hacia {% url 'soporte:lista_tickets' %}.
+      -->
+      <p class="text-muted mb-0"><em>Pendiente: confirmación de borrado</em></p>
+    </div>
+  </div>
+{% endblock %}
